@@ -1,0 +1,295 @@
+# ============================================================
+# Leaves
+# ============================================================
+
+# ------------------------------------------------------------
+# Build directories
+# ------------------------------------------------------------
+
+/out/
+/build/
+/build-*/
+/cmake-build-*/
+/dist/
+/install/
+/artifacts/
+/generated/
+
+# ------------------------------------------------------------
+# CMake
+# ------------------------------------------------------------
+
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+install_manifest.txt
+CTestTestfile.cmake
+Testing/
+DartConfiguration.tcl
+CMakeUserPresets.json
+compile_commands.json
+
+CPackConfig.cmake
+CPackSourceConfig.cmake
+_CPack_Packages/
+
+# ------------------------------------------------------------
+# Ninja
+# ------------------------------------------------------------
+
+.ninja_deps
+.ninja_log
+build.ninja
+rules.ninja
+
+# ------------------------------------------------------------
+# Windows build artifacts
+# ------------------------------------------------------------
+
+*.exe
+*.dll
+*.lib
+*.exp
+*.obj
+*.pdb
+*.ilk
+*.idb
+*.pch
+*.ipch
+*.tlog
+*.lastbuildstate
+*.res
+*.manifest
+
+# ------------------------------------------------------------
+# Unix / Linux / macOS build artifacts
+# ------------------------------------------------------------
+
+*.o
+*.a
+*.so
+*.so.*
+*.dylib
+*.bundle
+*.dSYM/
+*.lo
+*.la
+
+# ------------------------------------------------------------
+# LLVM
+# ------------------------------------------------------------
+
+*.bc
+*.ll
+*.profraw
+*.profdata
+*.prof
+*.pcm
+*.gch
+
+# ------------------------------------------------------------
+# Coverage
+# ------------------------------------------------------------
+
+*.gcda
+*.gcno
+*.gcov
+*.lcov
+*.cov
+*.coverage
+
+/coverage/
+/reports/coverage/
+
+# ------------------------------------------------------------
+# Sanitizers
+# ------------------------------------------------------------
+
+asan.*
+ubsan.*
+lsan.*
+tsan.*
+
+/reports/sanitizers/
+
+# ------------------------------------------------------------
+# Performance and profiling
+# ------------------------------------------------------------
+
+perf.data
+perf.data.*
+gmon.out
+callgrind.out.*
+cachegrind.out.*
+
+*.etl
+*.trace
+*.tracev3
+*.diagsession
+*.vsp
+*.vspx
+
+/benchmarks/results/
+/benchmarks/output/
+/profiles/
+
+# ------------------------------------------------------------
+# Leaves bytecode
+# ------------------------------------------------------------
+
+*.leafc
+*.luac
+
+# Explicitly maintained bytecode test fixtures.
+!tests/fixtures/**/*.leafc
+!tests/fixtures/**/*.luac
+
+# ------------------------------------------------------------
+# Runtime temporary files
+# ------------------------------------------------------------
+
+*.tmp
+*.temp
+*.log
+*.bak
+*.old
+*.orig
+*.rej
+
+/tmp/
+/temp/
+/logs/
+
+# ------------------------------------------------------------
+# Crash dumps
+# ------------------------------------------------------------
+
+*.dmp
+*.mdmp
+*.core
+/core
+/core.*
+
+# ------------------------------------------------------------
+# Visual Studio
+# ------------------------------------------------------------
+
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+*.vcxproj
+*.vcxproj.filters
+*.vcxproj.user
+
+/*.sln
+
+# ------------------------------------------------------------
+# Visual Studio Code
+# ------------------------------------------------------------
+
+.vscode/*
+
+!.vscode/settings.json
+!.vscode/extensions.json
+!.vscode/tasks.json
+!.vscode/launch.json
+
+# ------------------------------------------------------------
+# JetBrains / CLion
+# ------------------------------------------------------------
+
+.idea/
+*.iml
+
+# ------------------------------------------------------------
+# Clangd
+# ------------------------------------------------------------
+
+.cache/clangd/
+.clangd/index/
+.clangd_cache/
+
+# ------------------------------------------------------------
+# Editors
+# ------------------------------------------------------------
+
+*.swp
+*.swo
+*~
+*.sublime-workspace
+*.code-workspace
+
+# ------------------------------------------------------------
+# Operating systems
+# ------------------------------------------------------------
+
+.DS_Store
+.AppleDouble
+.LSOverride
+
+Thumbs.db
+Desktop.ini
+ehthumbs.db
+$RECYCLE.BIN/
+
+# ------------------------------------------------------------
+# Python utilities
+# ------------------------------------------------------------
+
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+
+# ------------------------------------------------------------
+# OpenCode local data
+# ------------------------------------------------------------
+
+.opencode/node_modules/
+.opencode/.cache/
+.opencode/cache/
+.opencode/logs/
+.opencode/tmp/
+.opencode/sessions/
+
+# Keep project configuration, agents, commands and skills.
+!.opencode/agents/
+!.opencode/commands/
+!.opencode/skills/
+
+# ------------------------------------------------------------
+# Local development configuration
+# ------------------------------------------------------------
+
+.env
+.env.*
+!.env.example
+
+*.local.json
+*.local.jsonc
+
+# ------------------------------------------------------------
+# Local test results
+# ------------------------------------------------------------
+
+/tests/results/
+/tests/output/
+/tests/tmp/
+
+# ------------------------------------------------------------
+# Documentation build output
+# ------------------------------------------------------------
+
+/docs/_build/
+/docs/.cache/
+
+# ------------------------------------------------------------
+# Downloaded archives
+# ------------------------------------------------------------
+
+/downloads/
+/reference/*.tar.gz
+/reference/*.zip

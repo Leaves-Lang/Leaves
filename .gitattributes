@@ -1,0 +1,134 @@
+# ============================================================
+# Leaves Git attributes
+# ============================================================
+
+# Automatically detect text files.
+* text=auto
+
+# ------------------------------------------------------------
+# C source files
+# ------------------------------------------------------------
+
+*.c                 text eol=lf
+*.h                 text eol=lf
+*.cpp               text eol=lf
+*.hpp               text eol=lf
+*.inc               text eol=lf
+*.def               text eol=lf
+*.in                text eol=lf
+*.rc                text eol=lf
+
+# ------------------------------------------------------------
+# Leaves source files
+# ------------------------------------------------------------
+
+*.leaf              text eol=lf linguist-language=Lua
+*.lua               text eol=lf linguist-language=Lua
+
+# Compiled bytecode
+*.leafc             binary
+*.luac              binary
+
+# ------------------------------------------------------------
+# Build configuration
+# ------------------------------------------------------------
+
+CMakeLists.txt      text eol=lf
+*.cmake             text eol=lf
+CMakePresets.json   text eol=lf
+
+Makefile            text eol=lf
+*.mk                text eol=lf
+
+# ------------------------------------------------------------
+# Configuration files
+# ------------------------------------------------------------
+
+.editorconfig       text eol=lf
+.clang-format       text eol=lf
+.clang-tidy         text eol=lf
+.gitattributes      text eol=lf
+.gitignore          text eol=lf
+
+*.json              text eol=lf
+*.jsonc             text eol=lf
+*.yaml              text eol=lf
+*.yml               text eol=lf
+*.toml              text eol=lf
+*.ini               text eol=lf
+
+# ------------------------------------------------------------
+# Documentation
+# ------------------------------------------------------------
+
+*.md                text eol=lf
+*.txt               text eol=lf
+*.rst               text eol=lf
+*.html              text eol=lf
+*.css               text eol=lf
+*.svg               text eol=lf
+
+LICENSE             text eol=lf
+NOTICE              text eol=lf
+
+# ------------------------------------------------------------
+# Scripts
+# ------------------------------------------------------------
+
+*.sh                text eol=lf
+*.ps1               text eol=lf
+*.psm1              text eol=lf
+*.psd1              text eol=lf
+*.py                text eol=lf
+
+*.bat               text eol=crlf
+*.cmd               text eol=crlf
+
+# ------------------------------------------------------------
+# Binary artifacts
+# ------------------------------------------------------------
+
+*.exe               binary
+*.dll               binary
+*.lib               binary
+*.obj               binary
+*.exp               binary
+*.pdb               binary
+
+*.o                 binary
+*.a                 binary
+*.so                binary
+*.dylib             binary
+*.bundle            binary
+
+*.wasm              binary
+*.bin               binary
+
+# ------------------------------------------------------------
+# Images and archives
+# ------------------------------------------------------------
+
+*.png               binary
+*.jpg               binary
+*.jpeg              binary
+*.gif               binary
+*.ico               binary
+*.webp              binary
+
+*.zip               binary
+*.7z                binary
+*.gz                binary
+*.tar               binary
+
+# ------------------------------------------------------------
+# Binary test fixtures
+# ------------------------------------------------------------
+
+tests/fixtures/binary/**    binary
+
+# ------------------------------------------------------------
+# Original Lua reference implementation
+# Preserve original file bytes.
+# ------------------------------------------------------------
+
+reference/**        -text linguist-vendored

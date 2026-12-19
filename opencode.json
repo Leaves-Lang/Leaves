@@ -1,0 +1,185 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+
+  "default_agent": "leaves-architect",
+
+  "autoupdate": false,
+
+  "share": "disabled",
+
+  "compaction": {
+    "auto": true,
+    "prune": true
+  },
+
+  "watcher": {
+    "ignore": [
+      ".git/**",
+      ".vs/**",
+      ".idea/**",
+      ".cache/**",
+      ".opencode/node_modules/**",
+      ".opencode/cache/**",
+      "out/**",
+      "build/**",
+      "build-*/**",
+      "cmake-build-*/**",
+      "dist/**",
+      "install/**",
+      "artifacts/**",
+      "coverage/**",
+      "profiles/**",
+      "reports/**",
+      "benchmarks/results/**",
+      "tests/results/**",
+      "tests/output/**",
+      "**/CMakeFiles/**",
+      "**/*.obj",
+      "**/*.pdb",
+      "**/*.exe",
+      "**/*.dll",
+      "**/*.lib",
+      "**/*.leafc",
+      "**/*.profraw",
+      "**/*.profdata"
+    ]
+  },
+
+  "permission": {
+    "read": {
+      "*": "allow",
+      "*.env": "deny",
+      "*.env.*": "deny",
+      "*.env.example": "allow",
+      "*.pem": "deny",
+      "*.key": "deny",
+      "*.pfx": "deny",
+      "*.p12": "deny",
+      "**/.env": "deny",
+      "**/.env.*": "deny",
+      "**/.env.example": "allow"
+    },
+
+    "edit": {
+      "*": "ask",
+
+      "src/**": "allow",
+      "include/**": "allow",
+      "tools/**": "allow",
+      "tests/**": "allow",
+      "benchmarks/**": "allow",
+      "examples/**": "allow",
+      "scripts/**": "allow",
+      "cmake/**": "allow",
+      "docs/**": "allow",
+
+      "README.md": "allow",
+      "ROADMAP.md": "allow",
+      "CHANGELOG.md": "allow",
+
+      "CMakeLists.txt": "ask",
+      "CMakePresets.json": "ask",
+
+      ".editorconfig": "ask",
+      ".clang-format": "ask",
+      ".clang-tidy": "ask",
+      ".gitattributes": "ask",
+      ".gitignore": "ask",
+
+      ".opencode/**": "ask",
+      "AGENTS.md": "ask",
+      "opencode.json": "ask",
+
+      "LICENSE": "ask",
+      "NOTICE": "ask",
+
+      ".git/**": "deny",
+      "reference/**": "deny"
+    },
+
+    "skill": {
+      "*": "ask",
+      "leaves-*": "allow"
+    },
+
+    "task": {
+      "*": "ask",
+      "leaves-researcher": "allow",
+      "leaves-engineer": "allow",
+      "leaves-runtime": "allow",
+      "leaves-compiler": "allow",
+      "leaves-tester": "allow",
+      "leaves-optimizer": "allow",
+      "leaves-reviewer": "allow"
+    },
+
+    "bash": {
+      "*": "ask",
+
+      "git status": "allow",
+      "git status --short": "allow",
+      "git diff": "allow",
+      "git diff --stat": "allow",
+      "git diff --cached": "allow",
+      "git diff --check": "allow",
+      "git branch --show-current": "allow",
+
+      "git log*": "ask",
+      "git show*": "ask",
+
+      "git add*": "ask",
+      "git commit*": "ask",
+      "git checkout*": "ask",
+      "git switch*": "ask",
+      "git restore*": "ask",
+      "git stash*": "ask",
+      "git merge*": "ask",
+      "git pull*": "ask",
+      "git fetch*": "ask",
+
+      "git reset*": "deny",
+      "git clean*": "deny",
+      "git push*": "deny",
+      "git rebase*": "deny",
+
+      "clang --version": "allow",
+      "clang-cl --version": "allow",
+      "clang-format --version": "allow",
+      "clang-tidy --version": "allow",
+      "clang-tidy --verify-config": "allow",
+      "clang-tidy --list-checks": "allow",
+
+      "cmake --version": "allow",
+      "ninja --version": "allow",
+      "ctest --version": "allow",
+
+      "cmake --list-presets": "allow",
+      "cmake --list-presets=all": "allow",
+
+      "cmake --preset *": "ask",
+      "cmake --build *": "ask",
+      "cmake --install *": "ask",
+      "cmake --workflow *": "ask",
+
+      "ctest *": "ask",
+      "ninja *": "ask",
+
+      "clang-format -i*": "ask",
+      "clang-tidy *": "ask",
+
+      "Remove-Item *": "ask",
+      "Set-Content *": "ask",
+      "Move-Item *": "ask",
+      "Copy-Item *": "ask",
+
+      "rm -rf *": "deny",
+      "rmdir /s*": "deny",
+      "del /s*": "deny"
+    },
+
+    "webfetch": "ask",
+    "websearch": "ask",
+    "external_directory": "ask",
+    "doom_loop": "ask"
+  }
+}

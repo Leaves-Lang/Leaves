@@ -1,0 +1,35 @@
+# ============================================================
+# Leaves clangd configuration
+# ============================================================
+
+CompileFlags:
+  Add:
+    - -std=c23
+
+Index:
+  Background: Build
+
+Completion:
+  AllScopes: Yes
+  HeaderInsertion: Never
+
+Diagnostics:
+  UnusedIncludes: None
+  MissingIncludes: None
+
+---
+If:
+  PathMatch: reference/.*
+
+Index:
+  Background: Skip
+
+Diagnostics:
+  Suppress: '*'
+
+---
+If:
+  PathMatch: out/.*
+
+Index:
+  Background: Skip

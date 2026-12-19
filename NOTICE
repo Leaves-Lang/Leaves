@@ -1,0 +1,103 @@
+========================================================================
+Leaves
+========================================================================
+
+Leaves is a lightweight, embeddable scripting language implementation
+derived from Lua 5.5.1.
+
+Leaves is independently maintained and is not an official release
+of Lua.
+
+The project modernizes and reorganizes the original implementation
+using ISO/IEC 9899:2024 (C23), while aiming to preserve the scripting
+syntax and observable language semantics of Lua 5.5.1.
+
+========================================================================
+Upstream Project
+========================================================================
+
+Project:
+Lua
+
+Version:
+5.5.1
+
+Official website:
+https://www.lua.org/
+
+Source code:
+https://www.lua.org/source/
+
+License:
+MIT License
+
+License information:
+https://www.lua.org/license.html
+
+Copyright:
+Lua.org, PUC-Rio
+
+Original Lua authors:
+Roberto Ierusalimschy
+Luiz Henrique de Figueiredo
+Waldemar Celes
+
+========================================================================
+Leaves Modifications
+========================================================================
+
+The Leaves project develops and maintains modifications intended
+to include:
+
+    - Modernization using ISO C23.
+    - Independent project identity.
+    - Reorganized source directories.
+    - Independent public C API naming.
+    - Independent native module naming.
+    - Independent bytecode identification.
+    - Leaves source and bytecode file extensions.
+    - Modern cross-platform build infrastructure.
+    - Windows, Linux, and macOS integration.
+    - Runtime correctness improvements.
+    - Measured performance improvements.
+    - Additional development and testing infrastructure.
+
+The presence of an item in this list does not imply that the
+corresponding implementation has been completed or released.
+
+========================================================================
+Compatibility
+========================================================================
+
+Leaves aims to preserve Lua 5.5.1 scripting syntax and semantics.
+
+Compatibility with the original Lua C API, native binary ABI,
+binary chunks, build system, and module filenames is not guaranteed.
+
+Leaves-specific compatibility decisions are documented separately.
+
+========================================================================
+Attribution
+========================================================================
+
+Original Lua copyright notices and license terms must be preserved
+in accordance with the upstream license.
+
+The applicable copyright and permission notices are included in
+the LICENSE file distributed with this project.
+
+Additional Leaves modifications are maintained by the Leaves
+contributors.
+
+Leaves is not affiliated with or endorsed by the Lua project
+or PUC-Rio.
+
+========================================================================
+Third-Party Components
+========================================================================
+
+Additional third-party components, if introduced, must retain
+their applicable license notices and attribution requirements.
+
+Development tools and compiler toolchains are not automatically
+distributed as part of the Leaves runtime.

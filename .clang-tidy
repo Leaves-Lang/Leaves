@@ -1,0 +1,52 @@
+---
+# ============================================================
+# Leaves static analysis configuration
+# ============================================================
+
+Checks: >
+  -*,
+  clang-analyzer-core.*,
+  clang-analyzer-deadcode.*,
+  clang-analyzer-unix.*,
+  clang-analyzer-optin.portability.*,
+  bugprone-sizeof-expression,
+  bugprone-macro-parentheses,
+  bugprone-macro-repeated-side-effects,
+  bugprone-branch-clone,
+  bugprone-copy-paste-errors,
+  bugprone-infinite-loop,
+  bugprone-integer-division,
+  bugprone-misplaced-widening-cast,
+  bugprone-not-null-terminated-result,
+  bugprone-parent-virtual-call,
+  bugprone-redundant-branch-condition,
+  bugprone-suspicious-memset-usage,
+  bugprone-suspicious-semicolon,
+  bugprone-terminating-continue,
+  bugprone-undefined-memory-manipulation,
+  bugprone-unused-return-value,
+  bugprone-assert-side-effect,
+  portability-simd-intrinsics,
+  readability-misleading-indentation,
+  readability-redundant-control-flow
+
+WarningsAsErrors: ""
+
+HeaderFilterRegex: '(^|.*[/\\])(include|src|tools|tests|benchmarks)[/\\].*'
+
+SystemHeaders: false
+
+FormatStyle: file
+
+AnalyzeTemporaryDtors: false
+
+UseColor: true
+
+CheckOptions:
+  bugprone-sizeof-expression.WarnOnSizeOfConstant: "true"
+  bugprone-sizeof-expression.WarnOnSizeOfIntegerExpression: "true"
+  bugprone-sizeof-expression.WarnOnSizeOfThis: "false"
+
+  bugprone-assert-side-effect.CheckFunctionCalls: "false"
+
+  readability-redundant-control-flow.CheckEndOfFunctionReturn: "true"

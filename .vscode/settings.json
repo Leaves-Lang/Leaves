@@ -1,0 +1,83 @@
+{
+  "files.encoding": "utf8",
+  "files.eol": "\n",
+  "files.insertFinalNewline": true,
+  "files.trimTrailingWhitespace": true,
+
+  "files.associations": {
+    "*.leaf": "lua",
+    "*.h": "c",
+    "*.inc": "c",
+    "*.cmake": "cmake"
+  },
+
+  "files.exclude": {
+    "**/.DS_Store": true,
+    "**/Thumbs.db": true
+  },
+
+  "files.watcherExclude": {
+    "**/out/**": true,
+    "**/build/**": true,
+    "**/.git/objects/**": true,
+    "**/.opencode/node_modules/**": true
+  },
+
+  "search.exclude": {
+    "**/out": true,
+    "**/build": true,
+    "**/dist": true,
+    "**/.opencode/node_modules": true
+  },
+
+  "editor.tabSize": 2,
+  "editor.insertSpaces": true,
+  "editor.detectIndentation": false,
+  "editor.formatOnSave": false,
+
+  "[c]": {
+    "editor.tabSize": 2,
+    "editor.insertSpaces": true,
+    "editor.defaultFormatter": "llvm-vs-code-extensions.vscode-clangd",
+    "editor.formatOnSave": false
+  },
+
+  "[lua]": {
+    "editor.tabSize": 2,
+    "editor.insertSpaces": true
+  },
+
+  "[cmake]": {
+    "editor.tabSize": 2,
+    "editor.insertSpaces": true
+  },
+
+  "[markdown]": {
+    "files.trimTrailingWhitespace": false,
+    "editor.wordWrap": "on"
+  },
+
+  "[powershell]": {
+    "editor.tabSize": 4,
+    "editor.insertSpaces": true
+  },
+
+  "cmake.useCMakePresets": "always",
+  "cmake.configureOnOpen": false,
+
+"clangd.arguments": [
+  "--background-index",
+  "--clang-tidy",
+  "--completion-style=detailed",
+  "--header-insertion=never",
+  "--all-scopes-completion",
+  "--compile-commands-dir=out/build/windows-clang-debug"
+]
+  "C_Cpp.intelliSenseEngine": "disabled",
+
+  "Lua.workspace.ignoreDir": [".git", ".opencode", "out", "build", "reference"],
+
+  "Lua.workspace.checkThirdParty": false,
+
+  "git.autofetch": false
+}

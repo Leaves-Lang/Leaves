@@ -1,0 +1,394 @@
+{
+  "version": 10,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 31,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "name": "base",
+      "hidden": true,
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/out/build/${presetName}",
+      "installDir": "${sourceDir}/out/install/${presetName}",
+      "cacheVariables": {
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+        "CMAKE_C_STANDARD": "23",
+        "CMAKE_C_STANDARD_REQUIRED": "ON",
+        "CMAKE_C_EXTENSIONS": "OFF",
+        "LEAVES_BUILD_STATIC": "ON",
+        "LEAVES_BUILD_SHARED": "OFF",
+        "LEAVES_BUILD_INTERPRETER": "ON",
+        "LEAVES_BUILD_COMPILER": "ON",
+        "LEAVES_BUILD_TESTS": "ON",
+        "LEAVES_BUILD_EXAMPLES": "OFF",
+        "LEAVES_BUILD_BENCHMARKS": "OFF",
+        "LEAVES_ENABLE_WARNINGS": "ON",
+        "LEAVES_ENABLE_STRICT_WARNINGS": "OFF",
+        "LEAVES_WARNINGS_AS_ERRORS": "OFF",
+        "LEAVES_ENABLE_ASAN": "OFF",
+        "LEAVES_ENABLE_UBSAN": "OFF",
+        "LEAVES_ENABLE_LTO": "OFF",
+        "LEAVES_ENABLE_INSTALL": "ON"
+      }
+    },
+    {
+      "name": "clang",
+      "hidden": true,
+      "inherits": "base",
+      "cacheVariables": {
+        "CMAKE_C_COMPILER": "clang"
+      }
+    },
+    {
+      "name": "windows-base",
+      "hidden": true,
+      "inherits": "clang",
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Windows"
+      }
+    },
+    {
+      "name": "linux-base",
+      "hidden": true,
+      "inherits": "clang",
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Linux"
+      }
+    },
+    {
+      "name": "macos-base",
+      "hidden": true,
+      "inherits": "clang",
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Darwin"
+      }
+    },
+    {
+      "name": "windows-bootstrap",
+      "displayName": "Windows Clang - Bootstrap",
+      "inherits": "windows-base",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "LEAVES_BOOTSTRAP_ONLY": "ON"
+      }
+    },
+    {
+      "name": "windows-clang-debug",
+      "displayName": "Windows Clang - Debug",
+      "inherits": "windows-base",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug"
+      }
+    },
+    {
+      "name": "windows-clang-release",
+      "displayName": "Windows Clang - Release",
+      "inherits": "windows-base",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release"
+      }
+    },
+    {
+      "name": "windows-clang-relwithdebinfo",
+      "displayName": "Windows Clang - Release with Debug Information",
+      "inherits": "windows-base",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "RelWithDebInfo"
+      }
+    },
+    {
+      "name": "windows-clang-asan",
+      "displayName": "Windows Clang - AddressSanitizer",
+      "inherits": "windows-clang-debug",
+      "cacheVariables": {
+        "LEAVES_ENABLE_ASAN": "ON"
+      }
+    },
+    {
+      "name": "windows-clang-lto",
+      "displayName": "Windows Clang - Link Time Optimization",
+      "inherits": "windows-clang-release",
+      "cacheVariables": {
+        "LEAVES_ENABLE_LTO": "ON"
+      }
+    },
+    {
+      "name": "windows-clang-audit",
+      "displayName": "Windows Clang - Static Audit",
+      "inherits": "windows-clang-debug",
+      "cacheVariables": {
+        "LEAVES_ENABLE_STRICT_WARNINGS": "ON"
+      }
+    },
+    {
+      "name": "linux-bootstrap",
+      "displayName": "Linux Clang - Bootstrap",
+      "inherits": "linux-base",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "LEAVES_BOOTSTRAP_ONLY": "ON"
+      }
+    },
+    {
+      "name": "linux-clang-debug",
+      "displayName": "Linux Clang - Debug",
+      "inherits": "linux-base",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug"
+      }
+    },
+    {
+      "name": "linux-clang-release",
+      "displayName": "Linux Clang - Release",
+      "inherits": "linux-base",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release"
+      }
+    },
+    {
+      "name": "linux-clang-sanitize",
+      "displayName": "Linux Clang - ASan and UBSan",
+      "inherits": "linux-clang-debug",
+      "cacheVariables": {
+        "LEAVES_ENABLE_ASAN": "ON",
+        "LEAVES_ENABLE_UBSAN": "ON"
+      }
+    },
+    {
+      "name": "macos-bootstrap",
+      "displayName": "macOS Clang - Bootstrap",
+      "inherits": "macos-base",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "LEAVES_BOOTSTRAP_ONLY": "ON"
+      }
+    },
+    {
+      "name": "macos-clang-debug",
+      "displayName": "macOS Clang - Debug",
+      "inherits": "macos-base",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug"
+      }
+    },
+    {
+      "name": "macos-clang-release",
+      "displayName": "macOS Clang - Release",
+      "inherits": "macos-base",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release"
+      }
+    },
+    {
+      "name": "macos-clang-sanitize",
+      "displayName": "macOS Clang - ASan and UBSan",
+      "inherits": "macos-clang-debug",
+      "cacheVariables": {
+        "LEAVES_ENABLE_ASAN": "ON",
+        "LEAVES_ENABLE_UBSAN": "ON"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "windows-clang-debug",
+      "configurePreset": "windows-clang-debug"
+    },
+    {
+      "name": "windows-clang-release",
+      "configurePreset": "windows-clang-release"
+    },
+    {
+      "name": "windows-clang-relwithdebinfo",
+      "configurePreset": "windows-clang-relwithdebinfo"
+    },
+    {
+      "name": "windows-clang-asan",
+      "configurePreset": "windows-clang-asan"
+    },
+    {
+      "name": "windows-clang-lto",
+      "configurePreset": "windows-clang-lto"
+    },
+    {
+      "name": "windows-clang-audit",
+      "configurePreset": "windows-clang-audit"
+    },
+    {
+      "name": "linux-clang-debug",
+      "configurePreset": "linux-clang-debug"
+    },
+    {
+      "name": "linux-clang-release",
+      "configurePreset": "linux-clang-release"
+    },
+    {
+      "name": "linux-clang-sanitize",
+      "configurePreset": "linux-clang-sanitize"
+    },
+    {
+      "name": "macos-clang-debug",
+      "configurePreset": "macos-clang-debug"
+    },
+    {
+      "name": "macos-clang-release",
+      "configurePreset": "macos-clang-release"
+    },
+    {
+      "name": "macos-clang-sanitize",
+      "configurePreset": "macos-clang-sanitize"
+    }
+  ],
+  "testPresets": [
+    {
+      "name": "test-base",
+      "hidden": true,
+      "output": {
+        "outputOnFailure": true
+      },
+      "execution": {
+        "noTestsAction": "error"
+      }
+    },
+    {
+      "name": "windows-clang-debug",
+      "inherits": "test-base",
+      "configurePreset": "windows-clang-debug"
+    },
+    {
+      "name": "windows-clang-release",
+      "inherits": "test-base",
+      "configurePreset": "windows-clang-release"
+    },
+    {
+      "name": "windows-clang-relwithdebinfo",
+      "inherits": "test-base",
+      "configurePreset": "windows-clang-relwithdebinfo"
+    },
+    {
+      "name": "windows-clang-asan",
+      "inherits": "test-base",
+      "configurePreset": "windows-clang-asan"
+    },
+    {
+      "name": "windows-clang-lto",
+      "inherits": "test-base",
+      "configurePreset": "windows-clang-lto"
+    },
+    {
+      "name": "windows-clang-audit",
+      "inherits": "test-base",
+      "configurePreset": "windows-clang-audit"
+    },
+    {
+      "name": "linux-clang-debug",
+      "inherits": "test-base",
+      "configurePreset": "linux-clang-debug"
+    },
+    {
+      "name": "linux-clang-release",
+      "inherits": "test-base",
+      "configurePreset": "linux-clang-release"
+    },
+    {
+      "name": "linux-clang-sanitize",
+      "inherits": "test-base",
+      "configurePreset": "linux-clang-sanitize"
+    },
+    {
+      "name": "macos-clang-debug",
+      "inherits": "test-base",
+      "configurePreset": "macos-clang-debug"
+    },
+    {
+      "name": "macos-clang-release",
+      "inherits": "test-base",
+      "configurePreset": "macos-clang-release"
+    },
+    {
+      "name": "macos-clang-sanitize",
+      "inherits": "test-base",
+      "configurePreset": "macos-clang-sanitize"
+    }
+  ],
+  "workflowPresets": [
+    {
+      "name": "windows-debug",
+      "displayName": "Windows Debug - Configure, Build and Test",
+      "steps": [
+        {
+          "type": "configure",
+          "name": "windows-clang-debug"
+        },
+        {
+          "type": "build",
+          "name": "windows-clang-debug"
+        },
+        {
+          "type": "test",
+          "name": "windows-clang-debug"
+        }
+      ]
+    },
+    {
+      "name": "windows-release",
+      "displayName": "Windows Release - Configure, Build and Test",
+      "steps": [
+        {
+          "type": "configure",
+          "name": "windows-clang-release"
+        },
+        {
+          "type": "build",
+          "name": "windows-clang-release"
+        },
+        {
+          "type": "test",
+          "name": "windows-clang-release"
+        }
+      ]
+    },
+    {
+      "name": "linux-debug",
+      "steps": [
+        {
+          "type": "configure",
+          "name": "linux-clang-debug"
+        },
+        {
+          "type": "build",
+          "name": "linux-clang-debug"
+        },
+        {
+          "type": "test",
+          "name": "linux-clang-debug"
+        }
+      ]
+    },
+    {
+      "name": "macos-debug",
+      "steps": [
+        {
+          "type": "configure",
+          "name": "macos-clang-debug"
+        },
+        {
+          "type": "build",
+          "name": "macos-clang-debug"
+        },
+        {
+          "type": "test",
+          "name": "macos-clang-debug"
+        }
+      ]
+    }
+  ]
+}
